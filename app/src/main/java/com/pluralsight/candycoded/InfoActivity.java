@@ -3,6 +3,10 @@ package com.pluralsight.candycoded;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+<<<<<<< HEAD
+=======
+import android.support.v7.app.AppCompatActivity;
+>>>>>>> parent of d1cbeae (Initial commit)
 import android.view.View;
 import android.widget.ImageView;
 
@@ -18,8 +22,13 @@ public class InfoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_info);
 
         Uri uri = Uri.parse("android.resource://com.codeschool.candycoded/" + R.drawable.store_front);
+<<<<<<< HEAD
         ImageView candyStoreImageView = findViewById(R.id.image_view_candy_store);
         Picasso.get().
+=======
+        ImageView candyStoreImageView = (ImageView)findViewById(R.id.image_view_candy_store);
+        Picasso.with(this).
+>>>>>>> parent of d1cbeae (Initial commit)
                 load(uri).
                 into(candyStoreImageView);
     }

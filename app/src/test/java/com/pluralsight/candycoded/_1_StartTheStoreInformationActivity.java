@@ -6,6 +6,10 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Intent;
 import android.os.Bundle;
+<<<<<<< HEAD
+=======
+import android.support.v7.app.AppCompatActivity;
+>>>>>>> parent of d1cbeae (Initial commit)
 import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
