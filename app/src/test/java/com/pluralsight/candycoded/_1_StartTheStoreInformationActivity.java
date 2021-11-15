@@ -1,13 +1,21 @@
 package com.pluralsight.candycoded;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
 import android.content.Intent;
 import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
 import android.view.MenuItem;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
 import org.junit.BeforeClass;
 import org.junit.FixMethodOrder;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TestRule;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.mockito.Mockito;
@@ -16,27 +24,25 @@ import org.powermock.core.classloader.annotations.PowerMockIgnore;
 import org.powermock.core.classloader.annotations.PrepareForTest;
 import org.powermock.modules.junit4.PowerMockRunner;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 @PrepareForTest({AppCompatActivity.class, MainActivity.class, Intent.class, InfoActivity.class})
 @RunWith(PowerMockRunner.class)
 @PowerMockIgnore("jdk.internal.reflect.*")
 public class _1_StartTheStoreInformationActivity {
-    private static MainActivity activity;
 
     private static boolean onOptionsItemSelected_result = true;
     private static boolean called_Intent = false;
     private static boolean called_Intent_correctly = false;
     private static boolean called_startActivity = false;
 
+    @Rule
+    public TestRule rule = new InstantTaskExecutorRule();
+
     // Mockito setup
     @BeforeClass
     public static void setup() throws Exception {
         // Spy on a MainActivity instance.
-        activity = PowerMockito.spy(new MainActivity());
+        MainActivity activity = PowerMockito.spy(new MainActivity());
         // Create a fake Bundle to pass in.
         Bundle bundle = Mockito.mock(Bundle.class);
         // Create a spy Intent to return from new Intent().
